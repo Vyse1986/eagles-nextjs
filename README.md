@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Eagles Nest: Philadelphia Eagles Fan Site
 
-## Getting Started
+A ground-up rebuild of my 2021 bootcamp-prerequisite project
+([Vyse1986/eagles2](https://github.com/Vyse1986/eagles2)), which was 13 hand-written HTML pages and CSS.
+This version keeps the same content (2021 roster, schedule with betting lines, news, photos, videos,
+podcasts and a contact form) and rebuilds it with a modern stack and modern practices. The design takes
+its cues from NFL team sites.
 
-First, run the development server:
+> Unofficial fan project. Not affiliated with the Philadelphia Eagles or the NFL.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Tech stack
+
+| Area      | Choice                                                               |
+| --------- | -------------------------------------------------------------------- |
+| Framework | [Next.js](https://nextjs.org) (App Router) + React Server Components |
+| Language  | TypeScript (strict)                                                  |
+| Styling   | Tailwind CSS v4 with a custom Eagles theme                           |
+| Testing   | Vitest + React Testing Library                                       |
+| Quality   | ESLint, Prettier, TypeScript type-checking                           |
+| CI/CD     | GitHub Actions → static export → GitHub Pages                        |
+
+## What changed from the original
+
+| 2021 version                                    | 2026 rebuild                                                                                |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Header, nav and sidebar copy-pasted on 13 pages | One shared layout with `SiteHeader` / `SiteFooter` components                               |
+| Roster, schedule and news hard-coded in HTML    | Typed data modules in `src/data/` rendered by reusable components                           |
+| One HTML file per player bio                    | A single dynamic route, `/players/[slug]`, pre-rendered for each featured player            |
+| Float-based layout, fixed widths                | Responsive grid/flex layout with a mobile menu                                              |
+| Static tables                                   | Roster with filter/search/sort; schedule with bye week, computed stats and spread explainer |
+| Form posted to a placeholder page               | Client-side validation with accessible error messages and a success state                   |
+| Full-size images                                | Resized assets served through `next/image` with lazy loading and blur placeholders          |
+| YouTube iframes loaded on page load             | Click-to-play embeds on the privacy-enhanced `youtube-nocookie.com` domain                  |
+| No tests or tooling                             | Unit and component tests, lint, type-check and formatting run in CI on every push           |
+
+Accessibility: semantic landmarks, a skip link, `aria-current` navigation, labelled form controls, keyboard-navigable
+photo lightbox (`<dialog>`), and `prefers-reduced-motion` support.
+
+## Project structure
+
+```
+src/
+  app/                 Routes (App Router)
+    page.tsx           Home: schedule ribbon, lead story, news, spotlights
+    roster/            Interactive roster
+    players/[slug]/    Player profiles (statically generated)
+    schedule/          Schedule with lines and odds
+    news/ news/[slug]/ News list and articles
+    photos/ videos/ podcasts/ contact/
+  components/          Reusable UI (client components marked "use client")
+  data/                Typed content: players, schedule, teams, news, media
+  lib/                 Pure helpers (formatting, betting math) and shared types
+  assets/              Optimized images
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Getting started
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Requires Node.js 22+.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
 
-## Learn More
+| Script              | Purpose                               |
+| ------------------- | ------------------------------------- |
+| `npm run build`     | Static export to `out/`               |
+| `npm start`         | Serve the built `out/` folder locally |
+| `npm test`          | Run the test suite                    |
+| `npm run lint`      | ESLint                                |
+| `npm run typecheck` | Generate route types and run `tsc`    |
+| `npm run format`    | Format with Prettier                  |
+| `npm run check`     | Everything CI runs, except the build  |
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`.github/workflows/ci.yml` runs lint, type-check, tests and the build on every push and pull request. On `main`,
+it publishes the static export to GitHub Pages.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+One-time setup: in the repository on GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
+The workflow sets `NEXT_PUBLIC_BASE_PATH` (for example `/eagles-nextjs`) so links and assets work under the
+project-site sub-path.
 
-## Deploy on Vercel
+## Credits
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Content and photos come from the original 2021 project. Team names and logos are trademarks of their respective
+owners and appear here for non-commercial, educational purposes.
