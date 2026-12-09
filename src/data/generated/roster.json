@@ -1,0 +1,332 @@
+{
+  "season": 2026,
+  "fetchedAt": "2026-12-09T21:00:27.913Z",
+  "starters": [
+    {
+      "espnId": "4360698",
+      "slug": "joe-milton-iii",
+      "name": "Joe Milton III",
+      "number": 14,
+      "position": "QB",
+      "side": "offense"
+    },
+    {
+      "espnId": "3929630",
+      "slug": "saquon-barkley",
+      "name": "Saquon Barkley",
+      "number": 26,
+      "position": "RB",
+      "side": "offense"
+    },
+    {
+      "espnId": "4241478",
+      "slug": "devonta-smith",
+      "name": "DeVonta Smith",
+      "number": 6,
+      "position": "WR",
+      "side": "offense"
+    },
+    {
+      "espnId": "4870795",
+      "slug": "makai-lemon",
+      "name": "Makai Lemon",
+      "number": 9,
+      "position": "WR",
+      "side": "offense"
+    },
+    {
+      "espnId": "4715355",
+      "slug": "darius-cooper",
+      "name": "Darius Cooper",
+      "number": 80,
+      "position": "WR",
+      "side": "offense"
+    },
+    {
+      "espnId": "3121023",
+      "slug": "dallas-goedert",
+      "name": "Dallas Goedert",
+      "number": 88,
+      "position": "TE",
+      "side": "offense"
+    },
+    {
+      "espnId": "4334215",
+      "slug": "jordan-mailata",
+      "name": "Jordan Mailata",
+      "number": 68,
+      "position": "LT",
+      "side": "offense"
+    },
+    {
+      "espnId": "4035624",
+      "slug": "landon-dickerson",
+      "name": "Landon Dickerson",
+      "number": 69,
+      "position": "LG",
+      "side": "offense"
+    },
+    {
+      "espnId": "4567802",
+      "slug": "drew-kendall",
+      "name": "Drew Kendall",
+      "number": 66,
+      "position": "C",
+      "side": "offense"
+    },
+    {
+      "espnId": "4362805",
+      "slug": "tyler-steen",
+      "name": "Tyler Steen",
+      "number": 56,
+      "position": "RG",
+      "side": "offense"
+    },
+    {
+      "espnId": "5219831",
+      "slug": "markel-bell",
+      "name": "Markel Bell",
+      "number": 72,
+      "position": "RT",
+      "side": "offense"
+    },
+    {
+      "espnId": "4685759",
+      "slug": "jalen-carter",
+      "name": "Jalen Carter",
+      "number": 98,
+      "position": "LDE",
+      "side": "defense"
+    },
+    {
+      "espnId": "4567123",
+      "slug": "byron-young",
+      "name": "Byron Young",
+      "number": 94,
+      "position": "NT",
+      "side": "defense"
+    },
+    {
+      "espnId": "4362116",
+      "slug": "moro-ojomo",
+      "name": "Moro Ojomo",
+      "number": 97,
+      "position": "RDE",
+      "side": "defense"
+    },
+    {
+      "espnId": "4426331",
+      "slug": "nolan-smith-jr",
+      "name": "Nolan Smith Jr.",
+      "number": 3,
+      "position": "WLB",
+      "side": "defense"
+    },
+    {
+      "espnId": "4432777",
+      "slug": "jeremiah-trotter-jr",
+      "name": "Jeremiah Trotter Jr.",
+      "number": 54,
+      "position": "LILB",
+      "side": "defense"
+    },
+    {
+      "espnId": "4685287",
+      "slug": "jihaad-campbell",
+      "name": "Jihaad Campbell",
+      "number": 11,
+      "position": "RILB",
+      "side": "defense"
+    },
+    {
+      "espnId": "3916409",
+      "slug": "jonathan-greenard",
+      "name": "Jonathan Greenard",
+      "number": 52,
+      "position": "SLB",
+      "side": "defense"
+    },
+    {
+      "espnId": "2971027",
+      "slug": "jonathan-jones",
+      "name": "Jonathan Jones",
+      "number": 31,
+      "position": "LCB",
+      "side": "defense"
+    },
+    {
+      "espnId": "4686273",
+      "slug": "quinyon-mitchell",
+      "name": "Quinyon Mitchell",
+      "number": 27,
+      "position": "RCB",
+      "side": "defense"
+    },
+    {
+      "espnId": "3139368",
+      "slug": "marcus-epps",
+      "name": "Marcus Epps",
+      "number": 29,
+      "position": "SS",
+      "side": "defense"
+    },
+    {
+      "espnId": "4602197",
+      "slug": "andrew-mukuba",
+      "name": "Andrew Mukuba",
+      "number": 24,
+      "position": "FS",
+      "side": "defense"
+    }
+  ],
+  "injuredReserve": [
+    {
+      "name": "Jalen Hurts",
+      "number": 1,
+      "position": "QB"
+    },
+    {
+      "name": "Tank Bigsby",
+      "number": 8,
+      "position": "RB"
+    },
+    {
+      "name": "Dontayvion Wicks",
+      "number": 13,
+      "position": "WR"
+    },
+    {
+      "name": "Andre' Sam",
+      "number": 32,
+      "position": "S"
+    },
+    {
+      "name": "Zack Baun",
+      "number": 53,
+      "position": "LB"
+    },
+    {
+      "name": "Johnny Wilson",
+      "number": 89,
+      "position": "WR"
+    }
+  ],
+  "featured": {
+    "saquon-barkley": {
+      "espnId": "3929630",
+      "number": 26,
+      "position": "RB",
+      "height": "6' 0\"",
+      "weight": "233 lbs",
+      "age": 29,
+      "college": "Penn State",
+      "experience": "9th Season",
+      "draft": "2018: Rd 1, Pk 2 (NYG)",
+      "seasonStats": [
+        {
+          "label": "Rush yards",
+          "value": "478"
+        },
+        {
+          "label": "Rush TD",
+          "value": "6"
+        },
+        {
+          "label": "Yards / carry",
+          "value": "4.6"
+        },
+        {
+          "label": "Rec yards",
+          "value": "49"
+        }
+      ]
+    },
+    "devonta-smith": {
+      "espnId": "4241478",
+      "number": 6,
+      "position": "WR",
+      "height": "6' 0\"",
+      "weight": "170 lbs",
+      "age": 28,
+      "college": "Alabama",
+      "experience": "6th Season",
+      "draft": "2021: Rd 1, Pk 10 (PHI)",
+      "seasonStats": [
+        {
+          "label": "Receptions",
+          "value": "46"
+        },
+        {
+          "label": "Rec yards",
+          "value": "611"
+        },
+        {
+          "label": "Touchdowns",
+          "value": "5"
+        },
+        {
+          "label": "Yards / catch",
+          "value": "13.3"
+        }
+      ]
+    },
+    "jalen-carter": {
+      "espnId": "4685759",
+      "number": 98,
+      "position": "DT",
+      "height": "6' 3\"",
+      "weight": "314 lbs",
+      "age": 25,
+      "college": "Georgia",
+      "experience": "4th Season",
+      "draft": "2023: Rd 1, Pk 9 (PHI)",
+      "seasonStats": [
+        {
+          "label": "Tackles",
+          "value": "34"
+        },
+        {
+          "label": "Sacks",
+          "value": "6"
+        },
+        {
+          "label": "Forced fumbles",
+          "value": "5"
+        },
+        {
+          "label": "Passes defended",
+          "value": "5"
+        }
+      ]
+    },
+    "quinyon-mitchell": {
+      "espnId": "4686273",
+      "number": 27,
+      "position": "CB",
+      "height": "6' 0\"",
+      "weight": "193 lbs",
+      "age": 25,
+      "college": "Toledo",
+      "experience": "3rd Season",
+      "draft": "2024: Rd 1, Pk 22 (PHI)",
+      "seasonStats": [
+        {
+          "label": "Tackles",
+          "value": "49"
+        },
+        {
+          "label": "Passes defended",
+          "value": "12"
+        },
+        {
+          "label": "Interceptions",
+          "value": "1"
+        },
+        {
+          "label": "Solo tackles",
+          "value": "38"
+        }
+      ]
+    }
+  }
+}

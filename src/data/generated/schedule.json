@@ -1,0 +1,275 @@
+{
+  "season": 2026,
+  "fetchedAt": "2026-12-09T21:00:27.913Z",
+  "byeWeek": 10,
+  "coach": "Nick Sirianni",
+  "preseason": [
+    {
+      "week": null,
+      "kickoff": "2026-08-15T23:00Z",
+      "timeTbd": false,
+      "opponent": "BAL",
+      "home": false,
+      "neutralSite": false,
+      "venue": "M&T Bank Stadium",
+      "tv": ["ESPN Unlmtd", "NBC 10"],
+      "result": {
+        "eagles": 7,
+        "opponent": 24
+      }
+    },
+    {
+      "week": null,
+      "kickoff": "2026-08-22T23:00Z",
+      "timeTbd": false,
+      "opponent": "NE",
+      "home": false,
+      "neutralSite": false,
+      "venue": "Gillette Stadium",
+      "tv": ["NFL Net", "WBZ", "NBC 10"],
+      "result": {
+        "eagles": 21,
+        "opponent": 24
+      }
+    },
+    {
+      "week": null,
+      "kickoff": "2026-08-29T00:00Z",
+      "timeTbd": false,
+      "opponent": "CIN",
+      "home": true,
+      "neutralSite": false,
+      "venue": "Lincoln Financial Field",
+      "tv": ["CBS"],
+      "result": {
+        "eagles": 13,
+        "opponent": 30
+      }
+    }
+  ],
+  "regularSeason": [
+    {
+      "week": 1,
+      "kickoff": "2026-09-13T20:25Z",
+      "timeTbd": false,
+      "opponent": "WSH",
+      "home": true,
+      "neutralSite": false,
+      "venue": "Lincoln Financial Field",
+      "tv": ["Fox"],
+      "result": {
+        "eagles": 24,
+        "opponent": 22
+      }
+    },
+    {
+      "week": 2,
+      "kickoff": "2026-09-20T17:00Z",
+      "timeTbd": false,
+      "opponent": "TEN",
+      "home": false,
+      "neutralSite": false,
+      "venue": "Nissan Stadium",
+      "tv": ["Fox"],
+      "result": {
+        "eagles": 24,
+        "opponent": 20
+      }
+    },
+    {
+      "week": 3,
+      "kickoff": "2026-09-29T00:15Z",
+      "timeTbd": false,
+      "opponent": "CHI",
+      "home": false,
+      "neutralSite": false,
+      "venue": "Soldier Field",
+      "tv": ["ESPN", "ABC"],
+      "result": {
+        "eagles": 7,
+        "opponent": 27
+      }
+    },
+    {
+      "week": 4,
+      "kickoff": "2026-10-04T17:00Z",
+      "timeTbd": false,
+      "opponent": "LAR",
+      "home": true,
+      "neutralSite": false,
+      "venue": "Lincoln Financial Field",
+      "tv": ["Fox"],
+      "result": {
+        "eagles": 20,
+        "opponent": 24
+      }
+    },
+    {
+      "week": 5,
+      "kickoff": "2026-10-11T13:30Z",
+      "timeTbd": false,
+      "opponent": "JAX",
+      "home": false,
+      "neutralSite": true,
+      "venue": "Tottenham Hotspur Stadium",
+      "tv": ["NFL Net"],
+      "result": {
+        "eagles": 17,
+        "opponent": 19
+      }
+    },
+    {
+      "week": 6,
+      "kickoff": "2026-10-18T17:00Z",
+      "timeTbd": false,
+      "opponent": "CAR",
+      "home": true,
+      "neutralSite": false,
+      "venue": "Lincoln Financial Field",
+      "tv": ["CBS"],
+      "result": {
+        "eagles": 14,
+        "opponent": 25
+      }
+    },
+    {
+      "week": 7,
+      "kickoff": "2026-10-27T00:15Z",
+      "timeTbd": false,
+      "opponent": "DAL",
+      "home": true,
+      "neutralSite": false,
+      "venue": "Lincoln Financial Field",
+      "tv": ["ESPN", "ABC", "Disney+"],
+      "result": {
+        "eagles": 21,
+        "opponent": 38
+      }
+    },
+    {
+      "week": 8,
+      "kickoff": "2026-11-02T01:20Z",
+      "timeTbd": false,
+      "opponent": "WSH",
+      "home": false,
+      "neutralSite": false,
+      "venue": "Northwest Stadium",
+      "tv": ["NBC"],
+      "result": {
+        "eagles": 10,
+        "opponent": 27
+      }
+    },
+    {
+      "week": 9,
+      "kickoff": "2026-11-08T18:00Z",
+      "timeTbd": false,
+      "opponent": "NYG",
+      "home": true,
+      "neutralSite": false,
+      "venue": "Lincoln Financial Field",
+      "tv": ["Fox"],
+      "result": {
+        "eagles": 11,
+        "opponent": 19
+      }
+    },
+    {
+      "week": 11,
+      "kickoff": "2026-11-22T18:00Z",
+      "timeTbd": false,
+      "opponent": "PIT",
+      "home": true,
+      "neutralSite": false,
+      "venue": "Lincoln Financial Field",
+      "tv": ["CBS"],
+      "result": {
+        "eagles": 19,
+        "opponent": 16
+      }
+    },
+    {
+      "week": 12,
+      "kickoff": "2026-11-26T21:30Z",
+      "timeTbd": false,
+      "opponent": "DAL",
+      "home": false,
+      "neutralSite": false,
+      "venue": "AT&T Stadium",
+      "tv": ["Fox"],
+      "result": {
+        "eagles": 39,
+        "opponent": 38
+      }
+    },
+    {
+      "week": 13,
+      "kickoff": "2026-12-06T21:05Z",
+      "timeTbd": false,
+      "opponent": "ARI",
+      "home": false,
+      "neutralSite": false,
+      "venue": "State Farm Stadium",
+      "tv": ["Fox"],
+      "result": {
+        "eagles": 38,
+        "opponent": 39
+      }
+    },
+    {
+      "week": 14,
+      "kickoff": "2026-12-13T18:00Z",
+      "timeTbd": false,
+      "opponent": "IND",
+      "home": true,
+      "neutralSite": false,
+      "venue": "Lincoln Financial Field",
+      "tv": ["Fox"],
+      "result": null
+    },
+    {
+      "week": 15,
+      "kickoff": "2026-12-19T22:00Z",
+      "timeTbd": false,
+      "opponent": "SEA",
+      "home": true,
+      "neutralSite": false,
+      "venue": "Lincoln Financial Field",
+      "tv": ["Fox"],
+      "result": null
+    },
+    {
+      "week": 16,
+      "kickoff": "2026-12-25T01:15Z",
+      "timeTbd": false,
+      "opponent": "HOU",
+      "home": true,
+      "neutralSite": false,
+      "venue": "Lincoln Financial Field",
+      "tv": ["Prime Video"],
+      "result": null
+    },
+    {
+      "week": 17,
+      "kickoff": "2027-01-04T01:20Z",
+      "timeTbd": false,
+      "opponent": "SF",
+      "home": false,
+      "neutralSite": false,
+      "venue": "Levi's Stadium",
+      "tv": ["NBC"],
+      "result": null
+    },
+    {
+      "week": 18,
+      "kickoff": "2027-01-10T05:00Z",
+      "timeTbd": true,
+      "opponent": "NYG",
+      "home": false,
+      "neutralSite": false,
+      "venue": "MetLife Stadium",
+      "tv": [],
+      "result": null
+    }
+  ]
+}

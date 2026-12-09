@@ -8,15 +8,24 @@ import { ScheduleStrip } from "@/components/ScheduleStrip";
 import { SectionHeading } from "@/components/SectionHeading";
 import { articles } from "@/data/news";
 import { featuredPlayers } from "@/data/players";
-import { regularSeason, SEASON } from "@/data/schedule";
+import { HEAD_COACH, regularSeason, SEASON } from "@/data/schedule";
+import { getTeam } from "@/data/teams";
 import { formatLongDate } from "@/lib/format";
+import { formatGameDate, formatKickoff, formatRecord, matchupPrefix, nextGame, record } from "@/lib/schedule";
 
 export default function HomePage() {
   const [lead, ...rest] = articles;
+  const seasonRecord = formatRecord(record(regularSeason));
+  const upcoming = nextGame(regularSeason);
 
   return (
     <>
-      <ScheduleStrip games={regularSeason} />
+      {/* Start the ribbon three games before the next one so the upcoming game is in view. */}
+      <ScheduleStrip
+        games={regularSeason.slice(
+          Math.max(0, (upcoming ? regularSeason.indexOf(upcoming) : regularSeason.length) - 3),
+        )}
+      />
 
       {/* Hero: lead story with headline list, modeled on NFL team homepages */}
       <section className="bg-midnight-deep">
@@ -98,15 +107,24 @@ export default function HomePage() {
             <p>
               The Philadelphia Eagles are a professional American football team based in Philadelphia, Pennsylvania. The
               Eagles compete in the National Football League (NFL) as a member club of the National Football Conference
-              (NFC) East division, and play their home games at Lincoln Financial Field. On February 4, 2018, the Eagles
-              won Super Bowl LII, defeating the New England Patriots 41-33 for the franchise&apos;s first Lombardi
-              Trophy.
+              (NFC) East division, and play their home games at Lincoln Financial Field.
             </p>
             <p>
-              The 2020 season did not go according to plan. The team finished with a 4-11-1 record, and the coaching
-              staff was replaced shortly after the regular season concluded. The Eagles hired Nick Sirianni as head
-              coach for the {SEASON} season and drafted DeVonta Smith (WR, Alabama) 10th overall in the {SEASON} NFL
-              Draft, hoping to rebound with a young, hungry roster.
+              The Eagles have won five NFL championships: 1948, 1949 and 1960, plus Super Bowl LII (41-33 over New
+              England in February 2018) and Super Bowl LIX (40-22 over Kansas City in February 2025). Head coach{" "}
+              {HEAD_COACH ?? "Nick Sirianni"}, hired in 2021, has led the team to two Super Bowl appearances.
+            </p>
+            <p>
+              The {SEASON} season has been a battle. With quarterback Jalen Hurts on injured reserve, the Eagles sit at{" "}
+              {seasonRecord}
+              {upcoming && (
+                <>
+                  {" "}
+                  heading into Week {upcoming.week} {matchupPrefix(upcoming)} the {getTeam(upcoming.opponent).location}{" "}
+                  {getTeam(upcoming.opponent).name} ({formatGameDate(upcoming)}, {formatKickoff(upcoming)} ET)
+                </>
+              )}
+              .
             </p>
           </div>
         </div>
@@ -114,10 +132,10 @@ export default function HomePage() {
           <h2 className="text-2xl">By the Numbers</h2>
           <dl className="mt-4 grid grid-cols-2 gap-4">
             {[
+              [seasonRecord, `${SEASON} record`],
+              ["5", "NFL titles (incl. SB LII & LIX)"],
               ["1933", "Founded"],
-              ["4", "NFL titles (1948, '49, '60 & SB LII)"],
               ["NFC East", "Division"],
-              ["The Linc", "Home stadium"],
             ].map(([value, label]) => (
               <div key={label} className="border-l-2 border-kelly pl-3">
                 <dt className="sr-only">{label}</dt>

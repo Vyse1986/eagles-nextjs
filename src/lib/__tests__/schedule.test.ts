@@ -1,56 +1,76 @@
 import { describe, expect, it } from "vitest";
-import { regularSeason } from "@/data/schedule";
 import type { Game } from "@/lib/types";
-import { formatGameDate, formatLine, formatOdds, isFavored, payout, projectedRecord } from "../schedule";
+import {
+  formatGameDate,
+  formatKickoff,
+  formatRecord,
+  formatResult,
+  matchupPrefix,
+  nextGame,
+  outcome,
+  record,
+} from "../schedule";
 
-const game = (line: number | null): Game => ({
+const game = (overrides: Partial<Game> = {}): Game => ({
   week: 1,
-  date: "2021-09-12",
-  time: "1:00 PM",
-  opponent: "ATL",
-  home: false,
-  line,
-  odds: -110,
+  kickoff: "2026-09-13T20:25Z",
+  timeTbd: false,
+  opponent: "WSH",
+  home: true,
+  neutralSite: false,
+  venue: "Lincoln Financial Field",
+  tv: ["Fox"],
+  result: null,
+  ...overrides,
 });
 
-describe("formatting", () => {
-  it("formats dates without timezone drift", () => {
-    expect(formatGameDate("2021-09-12")).toBe("Sun, Sep 12");
-    expect(formatGameDate("2022-01-09")).toBe("Sun, Jan 9");
+describe("dates and times", () => {
+  it("formats kickoff in Eastern Time, not UTC", () => {
+    expect(formatGameDate(game())).toBe("Sun, Sep 13");
+    expect(formatKickoff(game())).toBe("4:25 PM");
   });
 
-  it("formats spreads with an explicit sign", () => {
-    expect(formatLine(3.5)).toBe("+3.5");
-    expect(formatLine(-1)).toBe("-1");
-    expect(formatLine(0)).toBe("PK");
-    expect(formatLine(null)).toBe("N/A");
+  it("rolls a late UTC kickoff back to the correct Eastern date", () => {
+    // Monday Night Football: 00:15 UTC Tuesday is 8:15 PM ET Monday.
+    const mnf = game({ kickoff: "2026-09-29T00:15Z" });
+    expect(formatGameDate(mnf)).toBe("Mon, Sep 28");
+    expect(formatKickoff(mnf)).toBe("8:15 PM");
   });
 
-  it("formats American odds", () => {
-    expect(formatOdds(-110)).toBe("-110");
-    expect(formatOdds(150)).toBe("+150");
-    expect(formatOdds(null)).toBe("N/A");
+  it("shows TBD for unscheduled kickoffs", () => {
+    expect(formatKickoff(game({ timeTbd: true }))).toBe("TBD");
   });
 });
 
-describe("betting math", () => {
-  it("treats a negative line as favored", () => {
-    expect(isFavored(game(-1.5))).toBe(true);
-    expect(isFavored(game(3))).toBe(false);
-    expect(isFavored(game(null))).toBe(false);
+describe("results", () => {
+  it("labels wins, losses and ties with the Eagles' score first", () => {
+    expect(formatResult(game({ result: { eagles: 24, opponent: 22 } }))).toBe("W 24-22");
+    expect(formatResult(game({ result: { eagles: 7, opponent: 27 } }))).toBe("L 7-27");
+    expect(outcome(game({ result: { eagles: 20, opponent: 20 } }))).toBe("T");
+    expect(formatResult(game())).toBeNull();
   });
 
-  it("calculates payouts for favorites and underdogs", () => {
-    expect(payout(-110, 110)).toBe(100);
-    expect(payout(110, 100)).toBe(110);
-    expect(payout(-110, 100)).toBe(90.91);
+  it("computes a record and only shows ties when there are any", () => {
+    const games = [
+      game({ result: { eagles: 24, opponent: 22 } }),
+      game({ result: { eagles: 7, opponent: 27 } }),
+      game({ result: { eagles: 10, opponent: 27 } }),
+      game(),
+    ];
+    expect(record(games)).toEqual({ wins: 1, losses: 2, ties: 0 });
+    expect(formatRecord(record(games))).toBe("1-2");
+    expect(formatRecord({ wins: 1, losses: 2, ties: 1 })).toBe("1-2-1");
   });
 
-  it("projects a record, skipping games without a line or a pick'em", () => {
-    expect(projectedRecord([game(-3), game(4), game(null), game(0)])).toEqual({ wins: 1, losses: 1 });
+  it("finds the next unplayed game", () => {
+    const upcoming = game({ week: 2 });
+    expect(nextGame([game({ result: { eagles: 1, opponent: 0 } }), upcoming])).toBe(upcoming);
+    expect(nextGame([game({ result: { eagles: 1, opponent: 0 } })])).toBeUndefined();
   });
 
-  it("matches the 3-14 projection from the original project", () => {
-    expect(projectedRecord(regularSeason)).toEqual({ wins: 3, losses: 14 });
+  it("uses vs for home and neutral-site games and @ for road games", () => {
+    expect(matchupPrefix({ home: true, neutralSite: false })).toBe("vs");
+    expect(matchupPrefix({ home: false, neutralSite: false })).toBe("@");
+    expect(matchupPrefix({ home: false, neutralSite: true })).toBe("vs");
   });
 });

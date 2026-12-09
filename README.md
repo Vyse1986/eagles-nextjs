@@ -2,9 +2,9 @@
 
 A ground-up rebuild of my 2021 bootcamp-prerequisite project
 ([Vyse1986/eagles2](https://github.com/Vyse1986/eagles2)), which was 13 hand-written HTML pages and CSS.
-This version keeps the same content (2021 roster, schedule with betting lines, news, photos, videos,
-podcasts and a contact form) and rebuilds it with a modern stack and modern practices. The design takes
-its cues from NFL team sites.
+This version rebuilds it with a modern stack and modern practices, keeps the original news, photos, videos,
+podcasts and contact form, and replaces the 2021 roster and schedule with current-season data synced from ESPN.
+The design takes its cues from NFL team sites.
 
 > Unofficial fan project. Not affiliated with the Philadelphia Eagles or the NFL.
 
@@ -21,17 +21,17 @@ its cues from NFL team sites.
 
 ## What changed from the original
 
-| 2021 version                                    | 2026 rebuild                                                                                |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Header, nav and sidebar copy-pasted on 13 pages | One shared layout with `SiteHeader` / `SiteFooter` components                               |
-| Roster, schedule and news hard-coded in HTML    | Typed data modules in `src/data/` rendered by reusable components                           |
-| One HTML file per player bio                    | A single dynamic route, `/players/[slug]`, pre-rendered for each featured player            |
-| Float-based layout, fixed widths                | Responsive grid/flex layout with a mobile menu                                              |
-| Static tables                                   | Roster with filter/search/sort; schedule with bye week, computed stats and spread explainer |
-| Form posted to a placeholder page               | Client-side validation with accessible error messages and a success state                   |
-| Full-size images                                | Resized assets served through `next/image` with lazy loading and blur placeholders          |
-| YouTube iframes loaded on page load             | Click-to-play embeds on the privacy-enhanced `youtube-nocookie.com` domain                  |
-| No tests or tooling                             | Unit and component tests, lint, type-check and formatting run in CI on every push           |
+| 2021 version                                    | 2026 rebuild                                                                               |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Header, nav and sidebar copy-pasted on 13 pages | One shared layout with `SiteHeader` / `SiteFooter` components                              |
+| Roster, schedule and news hard-coded in HTML    | Typed data modules in `src/data/`; roster and schedule synced from ESPN by a script        |
+| One HTML file per player bio                    | A single dynamic route, `/players/[slug]`, pre-rendered for each featured player           |
+| Float-based layout, fixed widths                | Responsive grid/flex layout with a mobile menu                                             |
+| Static tables                                   | Roster with filter/search/sort; schedule with results, next game and computed season stats |
+| Form posted to a placeholder page               | Client-side validation with accessible error messages and a success state                  |
+| Full-size images                                | Resized assets served through `next/image` with lazy loading and blur placeholders         |
+| YouTube iframes loaded on page load             | Click-to-play embeds on the privacy-enhanced `youtube-nocookie.com` domain                 |
+| No tests or tooling                             | Unit and component tests, lint, type-check and formatting run in CI on every push          |
 
 Accessibility: semantic landmarks, a skip link, `aria-current` navigation, labelled form controls, keyboard-navigable
 photo lightbox (`<dialog>`), and `prefers-reduced-motion` support.
@@ -44,12 +44,15 @@ src/
     page.tsx           Home: schedule ribbon, lead story, news, spotlights
     roster/            Interactive roster
     players/[slug]/    Player profiles (statically generated)
-    schedule/          Schedule with lines and odds
+    schedule/          Results, kickoff times and TV
     news/ news/[slug]/ News list and articles
     photos/ videos/ podcasts/ contact/
   components/          Reusable UI (client components marked "use client")
   data/                Typed content: players, schedule, teams, news, media
-  lib/                 Pure helpers (formatting, betting math) and shared types
+    generated/         JSON written by `npm run sync:data` (do not edit by hand)
+  lib/                 Pure helpers (formatting, records, dates) and shared types
+scripts/
+  sync-espn.ts         Pulls schedule, results, depth chart and stats from ESPN
   assets/              Optimized images
 ```
 
@@ -71,6 +74,23 @@ npm run dev        # http://localhost:3000
 | `npm run typecheck` | Generate route types and run `tsc`    |
 | `npm run format`    | Format with Prettier                  |
 | `npm run check`     | Everything CI runs, except the build  |
+| `npm run sync:data` | Refresh roster and schedule from ESPN |
+
+## Updating the roster and schedule
+
+The site never calls ESPN while it runs. Instead, `npm run sync:data` downloads the latest schedule, results,
+depth chart, injured reserve list and featured-player stats from ESPN's public API, and writes them to
+`src/data/generated/*.json`. Commit those files to publish the update:
+
+```bash
+npm run sync:data
+npm test           # data-integrity tests catch a bad sync
+git add src/data/generated && git commit -m "Sync roster and schedule"
+```
+
+Builds stay fast and reproducible, and the site keeps working if the API changes. If ESPN changes its format,
+the script fails loudly instead of writing bad data. Featured-player bios are hand-written in
+`src/data/players.ts`; the featured list and their stat columns are configured at the top of the sync script.
 
 ## Deployment
 
@@ -83,5 +103,6 @@ project-site sub-path.
 
 ## Credits
 
-Content and photos come from the original 2021 project. Team names and logos are trademarks of their respective
-owners and appear here for non-commercial, educational purposes.
+News, photos and media come from the original 2021 project. Roster, schedule and stats come from ESPN's public
+API. Team names and logos are trademarks of their respective owners and appear here for non-commercial, educational
+purposes.

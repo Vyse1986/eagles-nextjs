@@ -8,31 +8,50 @@ export interface Player {
   number: number;
   position: string;
   side: Side;
-  /** Players with a full profile page. */
-  featured?: {
-    image: StaticImageData;
-    college: string;
-    drafted: string;
-    bio: string[];
-  };
+}
+
+export interface StatLine {
+  label: string;
+  value: string;
+}
+
+/** A player with a profile page: synced facts from ESPN plus a hand-written bio. */
+export interface FeaturedPlayer extends Player {
+  college: string | null;
+  draft: string | null;
+  experience: string | null;
+  height: string;
+  weight: string;
+  bio: string[];
+  seasonStats: StatLine[];
+}
+
+export interface InjuredPlayer {
+  name: string;
+  number: number;
+  position: string;
 }
 
 export interface Team {
   code: string;
-  city: string;
+  location: string;
   name: string;
-  logo: StaticImageData;
+  /** Primary team color, used for the opponent badge. */
+  color: string;
 }
 
 export interface Game {
   week: number | null; // null for preseason
-  date: string; // ISO date, kickoff local to Eastern Time
-  time: string; // e.g. "1:00 PM" or "TBD"
+  /** Kickoff as an ISO timestamp in UTC. */
+  kickoff: string;
+  /** True when the league has not set the kickoff time yet. */
+  timeTbd: boolean;
   opponent: string; // team code
   home: boolean;
-  /** Point spread from the Eagles' perspective; null when no line was offered. */
-  line: number | null;
-  odds: number | null;
+  neutralSite: boolean;
+  venue: string | null;
+  tv: string[];
+  result: { eagles: number; opponent: number } | null;
 }
 
 export interface Article {

@@ -1,41 +1,61 @@
 import type { Game } from "./types";
 
+const TZ = "America/New_York";
+
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   weekday: "short",
   month: "short",
   day: "numeric",
-  timeZone: "UTC", // dates are stored as calendar days, so render them without shifting
+  timeZone: TZ,
 });
+const timeFormatter = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: TZ });
 
-export function formatGameDate(isoDate: string): string {
-  return dateFormatter.format(new Date(`${isoDate}T00:00:00Z`));
+/** Kickoff date in Eastern Time, e.g. "Sun, Sep 13". */
+export function formatGameDate(game: Pick<Game, "kickoff">): string {
+  return dateFormatter.format(new Date(game.kickoff));
 }
 
-export function formatLine(line: number | null): string {
-  if (line === null) return "N/A";
-  if (line === 0) return "PK";
-  return line > 0 ? `+${line}` : `${line}`;
+/** Kickoff time in Eastern Time, e.g. "1:00 PM", or "TBD". */
+export function formatKickoff(game: Pick<Game, "kickoff" | "timeTbd">): string {
+  return game.timeTbd ? "TBD" : timeFormatter.format(new Date(game.kickoff));
 }
 
-export function formatOdds(odds: number | null): string {
-  if (odds === null) return "N/A";
-  return odds > 0 ? `+${odds}` : `${odds}`;
+export type Outcome = "W" | "L" | "T";
+
+export function outcome(game: Game): Outcome | null {
+  if (!game.result) return null;
+  const { eagles, opponent } = game.result;
+  return eagles > opponent ? "W" : eagles < opponent ? "L" : "T";
 }
 
-/** The Eagles are favored when the spread is negative. */
-export function isFavored(game: Game): boolean {
-  return game.line !== null && game.line < 0;
+/** e.g. "W 24-22" (Eagles score first), or null for games not yet played. */
+export function formatResult(game: Game): string | null {
+  const o = outcome(game);
+  return o && game.result ? `${o} ${game.result.eagles}-${game.result.opponent}` : null;
 }
 
-/** Projected wins/losses if every favorite won. Games without a line are skipped. */
-export function projectedRecord(games: Game[]): { wins: number; losses: number } {
-  const lined = games.filter((g) => g.line !== null && g.line !== 0);
-  const wins = lined.filter(isFavored).length;
-  return { wins, losses: lined.length - wins };
+export function record(games: Game[]): { wins: number; losses: number; ties: number } {
+  const r = { wins: 0, losses: 0, ties: 0 };
+  for (const g of games) {
+    const o = outcome(g);
+    if (o === "W") r.wins++;
+    else if (o === "L") r.losses++;
+    else if (o === "T") r.ties++;
+  }
+  return r;
 }
 
-/** Convert American odds to the payout on a winning bet of `stake`. */
-export function payout(odds: number, stake: number): number {
-  const profit = odds > 0 ? (stake * odds) / 100 : (stake * 100) / Math.abs(odds);
-  return Math.round(profit * 100) / 100;
+export function formatRecord(r: { wins: number; losses: number; ties: number }): string {
+  return `${r.wins}-${r.losses}${r.ties ? `-${r.ties}` : ""}`;
+}
+
+/** The first game without a result, if any. */
+export function nextGame(games: Game[]): Game | undefined {
+  return games.find((g) => !g.result);
+}
+
+/** "vs", "@", or "vs" with a neutral-site marker. */
+export function matchupPrefix(game: Pick<Game, "home" | "neutralSite">): string {
+  if (game.neutralSite) return "vs";
+  return game.home ? "vs" : "@";
 }

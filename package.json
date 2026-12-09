@@ -12,7 +12,8 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check": "npm run lint && npm run typecheck && npm test && npm run format:check"
+    "check": "npm run lint && npm run typecheck && npm test && npm run format:check",
+    "sync:data": "node --no-warnings scripts/sync-espn.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.1",

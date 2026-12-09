@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { isFeatured } from "@/data/players";
 import type { Player, Side } from "@/lib/types";
 import { cn } from "@/lib/format";
 
@@ -108,7 +109,7 @@ export function RosterTable({ players }: { players: Player[] }) {
               <tr key={p.slug} className="hover:bg-zinc-50">
                 <td className="px-4 py-3 font-display text-lg font-bold text-midnight">{p.number}</td>
                 <td className="px-4 py-3 font-semibold">
-                  {p.featured ? (
+                  {isFeatured(p.slug) ? (
                     <Link
                       href={`/players/${p.slug}/`}
                       className="text-midnight underline decoration-kelly decoration-2 underline-offset-4 hover:text-kelly"

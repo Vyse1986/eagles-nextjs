@@ -1,0 +1,194 @@
+{
+  "ARI": {
+    "code": "ARI",
+    "location": "Arizona",
+    "name": "Cardinals",
+    "color": "#a40227"
+  },
+  "ATL": {
+    "code": "ATL",
+    "location": "Atlanta",
+    "name": "Falcons",
+    "color": "#a71930"
+  },
+  "BAL": {
+    "code": "BAL",
+    "location": "Baltimore",
+    "name": "Ravens",
+    "color": "#29126f"
+  },
+  "BUF": {
+    "code": "BUF",
+    "location": "Buffalo",
+    "name": "Bills",
+    "color": "#00338d"
+  },
+  "CAR": {
+    "code": "CAR",
+    "location": "Carolina",
+    "name": "Panthers",
+    "color": "#0085ca"
+  },
+  "CHI": {
+    "code": "CHI",
+    "location": "Chicago",
+    "name": "Bears",
+    "color": "#0b1c3a"
+  },
+  "CIN": {
+    "code": "CIN",
+    "location": "Cincinnati",
+    "name": "Bengals",
+    "color": "#fb4f14"
+  },
+  "CLE": {
+    "code": "CLE",
+    "location": "Cleveland",
+    "name": "Browns",
+    "color": "#472a08"
+  },
+  "DAL": {
+    "code": "DAL",
+    "location": "Dallas",
+    "name": "Cowboys",
+    "color": "#002a5c"
+  },
+  "DEN": {
+    "code": "DEN",
+    "location": "Denver",
+    "name": "Broncos",
+    "color": "#0a2343"
+  },
+  "DET": {
+    "code": "DET",
+    "location": "Detroit",
+    "name": "Lions",
+    "color": "#0076b6"
+  },
+  "GB": {
+    "code": "GB",
+    "location": "Green Bay",
+    "name": "Packers",
+    "color": "#204e32"
+  },
+  "HOU": {
+    "code": "HOU",
+    "location": "Houston",
+    "name": "Texans",
+    "color": "#021018"
+  },
+  "IND": {
+    "code": "IND",
+    "location": "Indianapolis",
+    "name": "Colts",
+    "color": "#003b75"
+  },
+  "JAX": {
+    "code": "JAX",
+    "location": "Jacksonville",
+    "name": "Jaguars",
+    "color": "#007487"
+  },
+  "KC": {
+    "code": "KC",
+    "location": "Kansas City",
+    "name": "Chiefs",
+    "color": "#e31837"
+  },
+  "LV": {
+    "code": "LV",
+    "location": "Las Vegas",
+    "name": "Raiders",
+    "color": "#000000"
+  },
+  "LAC": {
+    "code": "LAC",
+    "location": "Los Angeles",
+    "name": "Chargers",
+    "color": "#0080c6"
+  },
+  "LAR": {
+    "code": "LAR",
+    "location": "Los Angeles",
+    "name": "Rams",
+    "color": "#003594"
+  },
+  "MIA": {
+    "code": "MIA",
+    "location": "Miami",
+    "name": "Dolphins",
+    "color": "#008e97"
+  },
+  "MIN": {
+    "code": "MIN",
+    "location": "Minnesota",
+    "name": "Vikings",
+    "color": "#4f2683"
+  },
+  "NE": {
+    "code": "NE",
+    "location": "New England",
+    "name": "Patriots",
+    "color": "#002a5c"
+  },
+  "NO": {
+    "code": "NO",
+    "location": "New Orleans",
+    "name": "Saints",
+    "color": "#d3bc8d"
+  },
+  "NYG": {
+    "code": "NYG",
+    "location": "New York",
+    "name": "Giants",
+    "color": "#003c7f"
+  },
+  "NYJ": {
+    "code": "NYJ",
+    "location": "New York",
+    "name": "Jets",
+    "color": "#115740"
+  },
+  "PHI": {
+    "code": "PHI",
+    "location": "Philadelphia",
+    "name": "Eagles",
+    "color": "#06424d"
+  },
+  "PIT": {
+    "code": "PIT",
+    "location": "Pittsburgh",
+    "name": "Steelers",
+    "color": "#000000"
+  },
+  "SF": {
+    "code": "SF",
+    "location": "San Francisco",
+    "name": "49ers",
+    "color": "#aa0000"
+  },
+  "SEA": {
+    "code": "SEA",
+    "location": "Seattle",
+    "name": "Seahawks",
+    "color": "#002a5c"
+  },
+  "TB": {
+    "code": "TB",
+    "location": "Tampa Bay",
+    "name": "Buccaneers",
+    "color": "#bd1c36"
+  },
+  "TEN": {
+    "code": "TEN",
+    "location": "Tennessee",
+    "name": "Titans",
+    "color": "#4495d2"
+  },
+  "WSH": {
+    "code": "WSH",
+    "location": "Washington",
+    "name": "Commanders",
+    "color": "#5a1414"
+  }
+}

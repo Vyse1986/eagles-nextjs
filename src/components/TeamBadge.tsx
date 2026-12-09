@@ -1,16 +1,32 @@
-import Image from "next/image";
 import { getTeam } from "@/data/teams";
+import { cn } from "@/lib/format";
 
-export function TeamBadge({ code, home, size = 28 }: { code: string; home?: boolean; size?: number }) {
+/** A circular badge in the team's primary color. Used instead of trademarked logos. */
+export function TeamMark({ code, size = "md" }: { code: string; size?: "sm" | "md" }) {
+  const team = getTeam(code);
+  return (
+    <span
+      aria-hidden
+      style={{ backgroundColor: team.color }}
+      className={cn(
+        "inline-flex shrink-0 items-center justify-center rounded-full font-display font-bold tracking-wide text-white ring-2 ring-white/20",
+        size === "sm" ? "size-8 text-[11px]" : "size-9 text-xs",
+      )}
+    >
+      {team.code}
+    </span>
+  );
+}
+
+export function TeamBadge({ code, prefix }: { code: string; prefix?: string }) {
   const team = getTeam(code);
   return (
     <span className="inline-flex items-center gap-2">
-      <Image src={team.logo} alt="" width={size} height={size} />
+      <TeamMark code={code} />
       <span>
-        {home === false && <span className="text-zinc-500">@ </span>}
-        {home === true && <span className="text-zinc-500">vs </span>}
+        {prefix && <span className="text-zinc-500">{prefix} </span>}
         <span className="font-semibold">
-          {team.city} {team.name}
+          {team.location} {team.name}
         </span>
       </span>
     </span>
