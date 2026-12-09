@@ -24,6 +24,8 @@ export interface FeaturedPlayer extends Player {
   weight: string;
   bio: string[];
   seasonStats: StatLine[];
+  /** Transparent-background headshot, when one was synced. */
+  headshot?: StaticImageData;
 }
 
 export interface InjuredPlayer {

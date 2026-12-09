@@ -79,7 +79,7 @@ npm run dev        # http://localhost:3000
 ## Updating the roster and schedule
 
 The site never calls ESPN while it runs. Instead, `npm run sync:data` downloads the latest schedule, results,
-depth chart, injured reserve list and featured-player stats from ESPN's public API, and writes them to
+depth chart, injured reserve list, featured-player stats and headshots (compressed to WebP) from ESPN's public API, and writes them to
 `src/data/generated/*.json`. Commit those files to publish the update:
 
 ```bash
@@ -103,6 +103,6 @@ project-site sub-path.
 
 ## Credits
 
-News, photos and media come from the original 2021 project. Roster, schedule and stats come from ESPN's public
-API. Team names and logos are trademarks of their respective owners and appear here for non-commercial, educational
+News, photos and media come from the original 2021 project. Roster, schedule, stats and player headshots come from
+ESPN's public API. Team names and logos are trademarks of their respective owners and appear here for non-commercial, educational
 purposes.

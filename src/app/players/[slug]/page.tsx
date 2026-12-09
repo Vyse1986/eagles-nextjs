@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Container } from "@/components/Container";
@@ -44,26 +45,41 @@ export default async function PlayerPage({ params }: PageProps<"/players/[slug]"
           aria-hidden
           className="pointer-events-none absolute -top-24 left-1/3 size-96 rotate-12 bg-[repeating-linear-gradient(135deg,transparent_0_14px,rgb(76_187_23/0.15)_14px_18px)]"
         />
-        <Container className="relative py-14">
-          <Link href="/roster/" className="font-display text-sm tracking-widest text-kelly uppercase hover:text-white">
-            ← Roster
-          </Link>
-          <p className="mt-6 font-display text-xl tracking-widest text-silver uppercase">
-            #{player.number} · {player.position}
-          </p>
-          <h1 className="text-6xl leading-none sm:text-8xl">{player.name}</h1>
+        <Container className="relative grid items-end gap-8 pt-14 md:grid-cols-[1fr_auto]">
+          <div className="pb-14">
+            <Link
+              href="/roster/"
+              className="font-display text-sm tracking-widest text-kelly uppercase hover:text-white"
+            >
+              ← Roster
+            </Link>
+            <p className="mt-6 font-display text-xl tracking-widest text-silver uppercase">
+              #{player.number} · {player.position}
+            </p>
+            <h1 className="text-6xl leading-none sm:text-8xl">{player.name}</h1>
 
-          <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
-            {player.seasonStats.map((s) => (
-              <div key={s.label} className="border-l-2 border-kelly pl-3">
-                <dd className="font-display text-4xl font-bold">{s.value}</dd>
-                <dt className="text-xs tracking-wide text-silver uppercase">{s.label}</dt>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-3 text-xs text-silver">
-            {SEASON} regular season, as of {formatLongDate(ROSTER_SYNCED_AT.slice(0, 10))}
-          </p>
+            <dl className="mt-10 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
+              {player.seasonStats.map((s) => (
+                <div key={s.label} className="border-l-2 border-kelly pl-3">
+                  <dd className="font-display text-4xl font-bold">{s.value}</dd>
+                  <dt className="text-xs tracking-wide text-silver uppercase">{s.label}</dt>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 text-xs text-silver">
+              {SEASON} regular season, as of {formatLongDate(ROSTER_SYNCED_AT.slice(0, 10))}
+            </p>
+          </div>
+          {player.headshot && (
+            <Image
+              src={player.headshot}
+              alt={player.name}
+              priority
+              placeholder="blur"
+              sizes="(min-width: 768px) 420px, 80vw"
+              className="mx-auto h-auto w-full max-w-[420px] self-end drop-shadow-2xl"
+            />
+          )}
         </Container>
       </div>
 
@@ -95,8 +111,12 @@ export default async function PlayerPage({ params }: PageProps<"/players/[slug]"
             {others.map((p) => (
               <li key={p.slug}>
                 <Link href={`/players/${p.slug}/`} className="flex items-center gap-4 p-3 hover:bg-zinc-50">
-                  <span className="flex size-12 items-center justify-center rounded-sm bg-midnight font-display text-xl font-bold text-white">
-                    {p.number}
+                  <span className="relative flex size-12 shrink-0 items-end justify-center overflow-hidden rounded-full bg-midnight font-display text-xl font-bold text-white">
+                    {p.headshot ? (
+                      <Image src={p.headshot} alt="" sizes="48px" className="h-full w-auto object-cover object-top" />
+                    ) : (
+                      <span className="self-center">{p.number}</span>
+                    )}
                   </span>
                   <span>
                     <span className="block font-display text-xs tracking-widest text-zinc-500 uppercase">

@@ -1,4 +1,5 @@
 import type { FeaturedPlayer, InjuredPlayer, Player, Side } from "@/lib/types";
+import { headshots } from "./generated/headshots";
 import rosterJson from "./generated/roster.json";
 
 /** Current starters from the ESPN depth chart (synced by `npm run sync:data`). */
@@ -62,6 +63,7 @@ export const featuredPlayers: FeaturedPlayer[] = Object.entries(rosterJson.featu
     height: synced.height,
     weight: synced.weight,
     seasonStats: synced.seasonStats,
+    headshot: headshots[slug],
   };
 });
 
